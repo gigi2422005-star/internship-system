@@ -1,0 +1,97 @@
+ 
+/* Main Theme */
+:root {
+    --navy: #172B4D;
+    --blue: #2563EB;
+    --light-blue: #EAF2FF;
+    --background: #F4F7FC;
+    --white: #FFFFFF;
+    --text: #263449;
+    --border: #E2E8F0;
+    --green: #16A34A;
+    --orange: #F59E0B;
+    --red: #DC2626;
+}
+ 
+* {
+    box-sizing: border-box;
+}
+ 
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+ 
+h1, h2, h3 {
+    color: var(--navy);
+}
+ 
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+ 
+.card {
+    background: var(--white);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 12px rgba(23, 43, 77, 0.05);
+}
+ 
+button, .btn {
+    display: inline-block;
+    padding: 11px 20px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+ 
+button:hover, .btn:hover {
+    background: var(--navy);
+}
+ 
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+ 
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+ 
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+ 
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+ 
+th {
+    background: var(--light-blue);
+    color: var(--navy);
+}
+ 
+tr:hover {
+    background: #F8FAFC;
+}
+ 
