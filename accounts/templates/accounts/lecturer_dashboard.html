@@ -4,9 +4,14 @@
     <title>Lecturer Dashboard</title>
 </head>
 <body>
-    <h2>Lecturer Dashboard</h2>
-    <p>Welcome, Lecturer!</p>
-    <p>You have access to the lecturer area.</p>
+    <h1>Lecturer Dashboard</h1>
+
+    <h2>Welcome, {{ request.user.username }}!</h2>
+
+    <p>You have successfully accessed the Lecturer Dashboard.</p>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+    <br><br>
     <a href="{% url 'logout' %}">Logout</a>
 </body>
 </html>
