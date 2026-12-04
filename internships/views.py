@@ -1,0 +1,98 @@
+ 
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import get_user_model
+from django.core.exceptions import PermissionDenied
+ 
+from .forms import InternshipRequestForm
+from .models import InternshipRequest
+ 
+ 
+@login_required
+def create_request(request):
+    if request.method == 'POST':
+        form = InternshipRequestForm(request.POST)
+        if form.is_valid():
+            internship_request = form.save(commit=False)
+            internship_request.student = request.user
+            internship_request.save()
+            return redirect('my_requests')
+    else:
+        form = InternshipRequestForm()
+ 
+    return render(request, 'internships/create_request.html', {
+        'form': form
+    })
+ 
+ 
+@login_required
+def my_requests(request):
+    requests = InternshipRequest.objects.filter(student=request.user)
+    return render(request, 'internships/my_requests.html', {
+        'requests': requests
+    })
+ 
+ 
+@login_required
+def lecturer_review(request):
+    if not (
+        request.user.is_superuser
+        or request.user.groups.filter(name='Lecturer').exists()
+    ):
+        raise PermissionDenied
+ 
+    requests = InternshipRequest.objects.all().order_by('-id')
+ 
+    return render(request, 'internships/lecturer_review.html', {
+        'requests': requests
+    })
+ 
+ 
+@login_required
+def update_request_status(request, request_id):
+    if not (
+        request.user.is_superuser
+        or request.user.groups.filter(name='Lecturer').exists()
+    ):
+        raise PermissionDenied
+ 
+    if request.method == 'POST':
+        internship_request = get_object_or_404(
+            InternshipRequest, id=request_id
+        )
+        new_status = request.POST.get('status')
+ 
+        if new_status in ['Approved', 'Rejected']:
+            internship_request.status = new_status
+            internship_request.save()
+ 
+    return redirect('lecturer_review')
+
+ 
+@login_required
+def admin_controls(request):
+    if not (
+        request.user.is_superuser
+        or request.user.groups.filter(name='Admin').exists()
+    ):
+        raise PermissionDenied
+ 
+    User = get_user_model()
+ 
+    users = User.objects.all().order_by('username')
+    all_requests = InternshipRequest.objects.all().order_by('-id')
+ 
+    context = {
+        'users': users,
+        'all_requests': all_requests,
+        'total_users': users.count(),
+        'total_requests': all_requests.count(),
+    }
+ 
+    return render(
+        request,
+        'internships/admin_controls.html',
+        context
+    )
+ 
+ 
