@@ -1,11 +1,40 @@
+ 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Dashboard</title>
+    <title>Internship Management Dashboard</title>
 </head>
 <body>
-    <h2>Welcome to Internship System</h2>
-    <p>You are successfully logged in!</p>
+ 
+    <h1>Welcome, {{ request.user.username }}!</h1>
+    <h2>Internship Management System</h2>
+ 
+    <p>Your Role: <strong>{{ role }}</strong></p>
+ 
+    {% if role == 'Student' %}
+        <h3>Student Dashboard</h3>
+        <ul>
+            <li><a href="{% url 'create_request' %}">Create Internship Request</a></li>
+            <li><a href="{% url 'my_requests' %}">My Internship Requests</a></li>
+        </ul>
+ 
+    {% elif role == 'Lecturer' %}
+        <h3>Lecturer Dashboard</h3>
+        <ul>
+            <li><a href="{% url 'lecturer_dashboard' %}">Lecturer Dashboard</a></li>
+            <li><a href="{% url 'lecturer_review' %}">Review Internship Requests</a></li>
+        </ul>
+ 
+    {% elif role == 'Admin' %}
+        <h3>Admin Dashboard</h3>
+        <ul>
+            <li><a href="{% url 'admin_controls' %}">Admin User Controls</a></li>
+        </ul>
+    {% endif %}
+ 
+    <hr>
     <a href="{% url 'logout' %}">Logout</a>
+ 
 </body>
 </html>
+ 
