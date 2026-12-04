@@ -1,76 +1,203 @@
  
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
     <title>Admin User Controls</title>
+ 
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+ 
+    <style>
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+ 
+        .summary-card {
+            background: #EAF2FF;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 5px solid #2563EB;
+        }
+ 
+        .summary-card h2 {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+ 
+        .table-wrapper {
+            overflow-x: auto;
+        }
+ 
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+ 
+        .pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+ 
+        .approved {
+            background: #DCFCE7;
+            color: #166534;
+        }
+ 
+        .rejected {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+ 
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+ 
+            th, td {
+                padding: 10px;
+                white-space: nowrap;
+            }
+        }
+    </style>
 </head>
+ 
 <body>
-    <h1>Admin User Controls</h1>
  
-    <h2>System Overview</h2>
-    <p>Total Users: {{ total_users }}</p>
-    <p>Total Internship Requests: {{ total_requests }}</p>
+    <div class="container">
  
-    <hr>
+        <!-- Page Header -->
+        <div class="card">
+            <h1>Admin User Controls</h1>
+            <p>Monitor users and manage internship system information.</p>
+        </div>
  
-    <h2>Registered Users</h2>
+        <!-- System Overview -->
+        <div class="card">
+            <h2>System Overview</h2>
  
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>Username</th>
-            <th>Email</th>
-            <th>Student ID</th>
-            <th>Faculty</th>
-            <th>Role</th>
-        </tr>
+            <div class="summary">
  
-        {% for user in users %}
-        <tr>
-            <td>{{ user.username }}</td>
-            <td>{{ user.email }}</td>
-            <td>{{ user.student_id }}</td>
-            <td>{{ user.faculty }}</td>
-            <td>
-                {% if user.is_superuser %}
-                    Admin
-                {% elif user.groups.all %}
-                    {{ user.groups.all|join:", " }}
-                {% else %}
-                    Student
-                {% endif %}
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
+                <div class="summary-card">
+                    <p>Total Users</p>
+                    <h2>{{ total_users }}</h2>
+                </div>
  
-    <hr>
+                <div class="summary-card">
+                    <p>Total Internship Requests</p>
+                    <h2>{{ total_requests }}</h2>
+                </div>
  
-    <h2>All Internship Requests</h2>
+            </div>
+        </div>
  
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>Student</th>
-            <th>Company</th>
-            <th>Position</th>
-            <th>Status</th>
-        </tr>
+        <!-- Registered Users -->
+        <div class="card">
  
-        {% for item in all_requests %}
-        <tr>
-            <td>{{ item.student.username }}</td>
-            <td>{{ item.company_name }}</td>
-            <td>{{ item.position }}</td>
-            <td>{{ item.status }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="4">No internship requests found.</td>
-        </tr>
-        {% endfor %}
-    </table>
+            <h2>Registered Users</h2>
  
-    <br>
-    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Student ID</th>
+                            <th>Faculty</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+ 
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.student_id }}</td>
+                            <td>{{ user.faculty }}</td>
+                            <td>
+                                {% if user.is_superuser %}
+                                    Admin
+                                {% elif user.groups.all %}
+                                    {{ user.groups.all|join:", " }}
+                                {% else %}
+                                    Student
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">No registered users found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+ 
+        </div>
+ 
+        <!-- Internship Requests -->
+        <div class="card">
+ 
+            <h2>All Internship Requests</h2>
+ 
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Company</th>
+                            <th>Position</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+ 
+                    <tbody>
+                        {% for item in all_requests %}
+                        <tr>
+                            <td>{{ item.student.username }}</td>
+                            <td>{{ item.company_name }}</td>
+                            <td>{{ item.position }}</td>
+                            <td>
+                                {% if item.status == 'Pending' %}
+                                    <span class="status pending">Pending</span>
+                                {% elif item.status == 'Approved' %}
+                                    <span class="status approved">Approved</span>
+                                {% elif item.status == 'Rejected' %}
+                                    <span class="status rejected">Rejected</span>
+                                {% else %}
+                                    {{ item.status }}
+                                {% endif %}
+                            </td>
+                        </tr>
+ 
+                        {% empty %}
+                        <tr>
+                            <td colspan="4">No internship requests found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+ 
+        </div>
+ 
+        <!-- Back Button -->
+        <div class="card">
+            <a href="{% url 'dashboard' %}" class="btn">
+                Back to Dashboard
+            </a>
+        </div>
+ 
+    </div>
+ 
 </body>
 </html>
  
