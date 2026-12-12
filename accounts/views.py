@@ -29,10 +29,21 @@ def logout_view(request):
     return redirect('login')
 
 
-# Student Dashboard
+# Dynamic Dashboard
 @login_required
 def dashboard_view(request):
-    return render(request, 'accounts/dashboard.html')
+    user = request.user
+
+    if user.is_superuser or user.groups.filter(name='Admin').exists():
+        role = 'Admin'
+    elif user.groups.filter(name='Lecturer').exists():
+        role = 'Lecturer'
+    else:
+        role = 'Student'
+
+    return render(request, 'accounts/dashboard.html', {
+        'role': role
+    })
 
 
 # Lecturer Dashboard
@@ -80,7 +91,6 @@ def register_view(request):
             student_group, created = Group.objects.get_or_create(
                 name='Student'
             )
-
             user.groups.add(student_group)
 
             return redirect('login')

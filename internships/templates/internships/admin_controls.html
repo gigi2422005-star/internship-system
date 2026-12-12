@@ -1,0 +1,76 @@
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin User Controls</title>
+</head>
+<body>
+    <h1>Admin User Controls</h1>
+ 
+    <h2>System Overview</h2>
+    <p>Total Users: {{ total_users }}</p>
+    <p>Total Internship Requests: {{ total_requests }}</p>
+ 
+    <hr>
+ 
+    <h2>Registered Users</h2>
+ 
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Student ID</th>
+            <th>Faculty</th>
+            <th>Role</th>
+        </tr>
+ 
+        {% for user in users %}
+        <tr>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.student_id }}</td>
+            <td>{{ user.faculty }}</td>
+            <td>
+                {% if user.is_superuser %}
+                    Admin
+                {% elif user.groups.all %}
+                    {{ user.groups.all|join:", " }}
+                {% else %}
+                    Student
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+ 
+    <hr>
+ 
+    <h2>All Internship Requests</h2>
+ 
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Student</th>
+            <th>Company</th>
+            <th>Position</th>
+            <th>Status</th>
+        </tr>
+ 
+        {% for item in all_requests %}
+        <tr>
+            <td>{{ item.student.username }}</td>
+            <td>{{ item.company_name }}</td>
+            <td>{{ item.position }}</td>
+            <td>{{ item.status }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No internship requests found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+ 
+    <br>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</body>
+</html>
+ 
