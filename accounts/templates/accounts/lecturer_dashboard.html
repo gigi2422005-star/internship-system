@@ -1,17 +1,59 @@
+
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Lecturer Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
+
 <body>
-    <h1>Lecturer Dashboard</h1>
 
-    <h2>Welcome, {{ request.user.username }}!</h2>
+    <div class="container">
 
-    <p>You have successfully accessed the Lecturer Dashboard.</p>
+        <div class="card">
 
-    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
-    <br><br>
-    <a href="{% url 'logout' %}">Logout</a>
+            <h1>Lecturer Dashboard</h1>
+
+            <h2>Welcome, {{ request.user.username }}!</h2>
+
+            <p>You have successfully accessed the Lecturer Dashboard.</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Internship Management</h2>
+
+            <p>
+                Review and manage student internship applications.
+            </p>
+
+            <a href="{% url 'lecturer_review' %}" class="btn">
+                Review Internship Requests
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <a href="{% url 'dashboard' %}">
+                Back to Dashboard
+            </a>
+
+            <p>
+                <a href="{% url 'logout' %}" class="btn">
+                    Logout
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
 </body>
 </html>
